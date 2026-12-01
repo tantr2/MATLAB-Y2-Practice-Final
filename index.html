@@ -1,0 +1,259 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="MATLAB final exam practice for strings, file I/O, programming logic, and debugging.">
+<title>MATLAB Final Lab</title>
+<style>
+:root{color-scheme:dark;--bg:#101418;--panel:#181e24;--edge:#303a44;--ink:#f2f6f5;--muted:#aab8c1;--mint:#a5f4c7;--orange:#ffca91;--mono:"SFMono-Regular",Consolas,monospace}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 system-ui,sans-serif}button,input{font:inherit}button{cursor:pointer;color:inherit}button:disabled{cursor:default;opacity:.45}button:focus-visible,summary:focus-visible,a:focus-visible,input:focus-visible{outline:2px solid var(--mint);outline-offset:3px}a{color:var(--mint)}header{border-bottom:1px solid var(--edge)}.top,.layout,.hero,footer{max-width:1210px;margin:auto;padding-inline:clamp(16px,4vw,44px)}.top{display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:68px}.brand{font-weight:760;letter-spacing:-.02em}.mark{display:inline-grid;place-items:center;margin-right:9px;width:34px;height:34px;border-radius:9px;background:var(--mint);color:#152520;font:700 13px var(--mono)}nav{display:flex;gap:6px}.tab,.secondary{background:none;border:1px solid var(--edge);border-radius:9px;padding:8px 13px}.tab[aria-pressed=true]{background:#263831;border-color:#416051;color:var(--mint)}.hero{padding-block:39px 34px}.eyebrow,.label{color:var(--mint);font:700 .79rem var(--mono);letter-spacing:.075em;text-transform:uppercase}.hero h1{margin:7px 0 5px;font-size:clamp(2.25rem,6vw,4.75rem);line-height:1.08;letter-spacing:-.065em}.hero p{color:var(--muted);margin:10px 0 0}.layout{display:grid;grid-template-columns:248px minmax(0,1fr);gap:22px;align-items:start}.side,.card{border:1px solid var(--edge);border-radius:15px;background:var(--panel)}.side{padding:16px}.side h2{margin:0;font-size:1rem}.progress-label{display:block;color:var(--muted);font-size:.87rem;margin-top:6px}progress{display:block;width:100%;height:7px;margin:9px 0 16px;accent-color:var(--mint)}details{border-top:1px solid var(--edge);padding:9px 0}summary{cursor:pointer;font-weight:650;font-size:.92rem}.lesson-link{display:block;width:100%;text-align:left;border:0;border-radius:7px;background:none;font:.84rem var(--mono);padding:8px;margin-top:3px;color:var(--muted)}.lesson-link[aria-current=true],.lesson-link:hover{background:#243730;color:var(--mint)}.done{float:right;color:var(--mint)}.card{padding:clamp(16px,4vw,30px);margin-bottom:16px}.card h2{margin:4px 0 8px;font-size:clamp(1.6rem,4vw,2.3rem);letter-spacing:-.035em;overflow-wrap:anywhere}.card h3{margin:4px 0 8px;font-size:1.2rem}.card p{margin:8px 0 15px;color:var(--muted)}pre{margin:12px 0;background:#0c1116;border:1px solid #2b3844;border-radius:9px;padding:13px 0;overflow:auto;font: .88rem/1.7 var(--mono);color:#e2f0f5}code{font-family:var(--mono)}.line{display:block;padding:0 14px}.num{display:inline-block;width:3ch;color:#8396a8;user-select:none}.hint{border-left:3px solid var(--orange);padding:0 0 0 11px}.hint strong{color:var(--orange)}.option{display:flex;gap:10px;align-items:baseline;padding:10px 12px;margin:8px 0;border:1px solid var(--edge);border-radius:8px;cursor:pointer;white-space:pre-wrap;overflow-wrap:anywhere}.option:has(:checked){background:#243730;border-color:#64967e}.option input{accent-color:var(--mint);margin:0}.option span{min-width:0}.primary{color:#12251b;background:var(--mint);border:1px solid var(--mint);border-radius:9px;padding:8px 13px;font-weight:750}.actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:14px}.feedback{padding:11px 13px;margin-top:13px;border:1px solid var(--edge);border-radius:9px;white-space:pre-line}.feedback.correct{border-color:#64967e}.feedback.try{border-color:#bf9069}fieldset{padding:0;border:0;margin:0;min-width:0}legend{padding:0;font-weight:650}.footnav{display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap}footer{color:var(--muted);font-size:.86rem;padding-block:18px 30px}.review-item{margin-block:12px}.review-item p{margin:5px 0}.review-item .feedback{margin-top:5px}#course-menu{display:none}@media(max-width:730px){.layout{grid-template-columns:1fr;gap:13px}.side{padding:12px}#course-menu{display:inline-block;float:right}.side.collapsed .groups{display:none}.hero{padding-block:25px}.top{min-height:62px}.brand{font-size:.88rem}.tab{padding:6px 9px;font-size:.87rem}}@media(prefers-reduced-motion:no-preference){button{transition:background .15s,border-color .15s}}
+</style>
+</head>
+<body>
+<header><div class="top"><div class="brand"><span class="mark" aria-hidden="true">&gt;_</span>MATLAB Final Lab</div><nav aria-label="Study mode"><button class="tab" id="learn" aria-pressed="true">Learn</button><button class="tab" id="mock" aria-pressed="false">Mock exam</button></nav></div></header>
+<section class="hero"><div class="eyebrow">2145218 Scientific Programming</div><h1>MATLAB final prep</h1><p>Predict the output, count loop passes, and find the first error.</p></section>
+<div class="layout">
+<aside class="side collapsed" aria-label="Lesson topics"><button id="course-menu" class="secondary" aria-expanded="false" aria-controls="groups">Topics</button><h2>Study guide</h2><span class="progress-label" id="progress-text"></span><progress id="progress" aria-labelledby="progress-text"></progress><div class="groups" id="groups"></div></aside>
+<main id="main" tabindex="-1"></main>
+</div>
+<footer>Original practice based on the final assignments. Lesson progress is saved in this browser.</footer>
+<script>
+const output = "Predict the output";
+const passes = "Count loop passes";
+const bug = "Find the first error";
+const meaning = "Explain the command";
+const groups = [
+["Programming · A09", [
+["for", "For a row vector, the loop runs once per value. For a matrix, it runs once per column.", "for k = 2:2:7\n    disp(k)\nend", "The values are 2, 4, 6. The upper bound 7 would only appear if the step landed on it.", passes, "total = 0;\nfor k = 1:3:9\n    total = total + k;\nend\ndisp(total)", "How many times does the body run, and what displays?", ["4 passes, then 22","3 passes, then 12","3 passes, then 9","A runtime error"], 1, "The loop uses k = 1, 4, 7. The running totals are 1, 5, 12. The semicolons suppress intermediate display."],
+["while", "MATLAB checks the condition before every pass. Count the times the body actually runs.", "x = 1;\nwhile x < 6\n    x = 2*x;\nend\ndisp(x)", "The body starts with x = 1, 2, 4. The test fails at 8, so 8 is the final value after three passes.", passes, "x = 17;\nwhile x > 3\n    x = x - 4;\nend\ndisp(x)", "How many passes and what final output?", ["3 passes, displays 5","5 passes, displays -3","4 passes, displays 1","4 passes, displays 3"], 2, "Test with 17, 13, 9, 5, then 1. The first four tests are true. The fifth fails before the body runs."],
+["if / elseif / else", "The first true branch runs. MATLAB skips the remaining branches in the same if block.", "n = 8;\nif n >= 5\n    disp('A')\nelseif n >= 8\n    disp('B')\nend", "A displays because the first condition is already true.", output, "bill = 100;\nif bill > 100\n    tax = 20;\nelseif bill >= 100\n    tax = 10;\nelse\n    tax = 0;\nend\ndisp(tax)", "What displays for a bill of 100?", ["0","10","20","20 and 10"], 1, "100 > 100 is false. 100 >= 100 is true, so only the middle branch executes."],
+["switch", "A switch compares one expression against its cases. Only the first matching case runs. Otherwise runs when every case misses.", "switch 'B'\n    case {'A','B'}\n        disp(1)\n    otherwise\n        disp(0)\nend", "A cell array of case values lets several alternatives share one block.", meaning, "mode = 'C';\nswitch mode\n    case {'A','B'}\n        p = 3;\n    otherwise\n        p = 8;\nend", "Which value is assigned to p?", ["3","8","Both 3 and 8","No value"], 1, "C matches neither A nor B. The otherwise block assigns 8."],
+["break", "break exits the innermost loop immediately. Earlier lines in that pass already ran.", "for k = 1:5\n    if k == 3\n        break\n    end\n    disp(k)\nend", "The body is entered for 1, 2, 3. Only 1 and 2 reach disp.", passes, "for k = 2:2:10\n    disp(k)\n    if k == 6\n        break\n    end\nend", "Which values display, in order?", ["2, 4","2, 4, 6, 8, 10","2, 4, 6","6"], 2, "The display comes before the break test. The third pass displays 6 and then exits."],
+["continue", "continue skips the rest of this pass and moves on to the next pass.", "for k = 1:3\n    if k == 2\n        continue\n    end\n    disp(k)\nend", "The body is entered three times. The middle pass skips disp.", passes, "s = 0;\nfor k = 1:4\n    if k < 3\n        continue\n    end\n    s = s + k;\nend\ndisp(s)", "How many times does the body run, and what displays?", ["2 passes, displays 7","4 passes, displays 10","4 passes, displays 7","3 passes, displays 3"], 2, "The loop enters for all four k values. Only k = 3 and 4 reach the addition."],
+["mod", "mod(a,b) gives the modulo. For a positive divisor b, a multiple gives 0.", "r = mod(17,5);\ndisp(r)", "17 = 3×5 + 2, so 2 displays. This is useful for parity, multiples, and checksums.", output, "n = 15;\na = mod(n,3) == 0;\nb = mod(n,5) == 0;\ndisp(a || b)", "What logical value displays?", ["0","1","2","A runtime error"], 1, "Both divisibility tests are true. Short-circuit OR returns one logical true, displayed numerically as 1."],
+["&& / ||", "&& means both conditions must be true. || means at least one must be true. These scalar operators skip the right side when the left already decides the result.", "v = [];\nok = ~isempty(v) && v(1) > 0;\ndisp(ok)", "The left side is false, so MATLAB skips v(1). This avoids an invalid index.", bug, "a = [];\nok = isempty(a) || a(1) == 4;\ndisp(ok)", "What happens?", ["Displays logical 1","Displays logical 0","Errors at a(1)","Creates a 4"], 0, "isempty(a) is true, so || skips a(1) and returns logical true."],
+["function", "The function header declares the returned variable. Assign a value to each requested output on every branch that can finish.", "function y = twice(x)\n    y = 2*x;\nend", "twice(4) returns 8. The semicolon inside the function suppresses internal automatic display.", bug, "function y = fee(x)\n    if x > 0\n        y = x + 2;\n    end\nend", "What happens when the caller runs r = fee(0); ?", ["r is 0","r is empty","An output-not-assigned error","r is 2"], 2, "x > 0 is false. The function ends without assigning its requested output y. Add an else branch or initialize y."],
+["return", "return exits the whole function at that line. Any requested outputs still need values.", "function y = cap(x)\n    y = 10;\n    if x > 10\n        return\n    end\n    y = x;\nend", "For cap(15), y is already 10 when return runs.", output, "function y = grade(x)\n    y = 0;\n    if x < 5\n        return\n    end\n    y = x + 1;\nend", "What displays for disp(grade(3))?", ["0","3","4","An output-not-assigned error"], 0, "The function assigns y = 0 and returns early because 3 < 5."],
+["Cell indexing", "C(i) selects a cell container. C{i} extracts the value inside one cell.", "C = {'A', 25};\nn = C{2} + 5;\ndisp(n)", "C{2} gives the number 25, so 30 displays.", bug, "function out = sale(C)\n    price = C(2);\n    out = price * 0.9;\nend", "Given C = {'A', 50}, which line first fails?", ["Line 1","Line 2","Line 3","No error, returns 45"], 2, "Line 2 gets a 1-by-1 cell array. Line 3 attempts numeric multiplication on the cell. Use price = C{2}."],
+["size / length / numel", "size(A,2) counts columns. length(A) returns the largest dimension for a nonempty array. numel(A) counts all entries.", "A = [1 2 3; 4 5 6];\ndisp([size(A,2), length(A), numel(A)])", "The result is [3 3 6]. To loop over rows, use size(A,1).", passes, "A = zeros(2,4);\nfor k = 1:size(A,1)\n    A(k,1) = k;\nend", "How often does the body run?", ["8","4","2","1"], 2, "size(A,1) returns the number of rows, 2. The vector 1:2 has two values."],
+["Matrix indexing", "Indices start at 1. A(r,c) specifies row and column. A(k) reads down the columns in order.", "A = [2 4; 6 8];\ndisp(A(2))", "Column-major order is 2, 6, 4, 8, so A(2) is 6.", bug, "v = [3 8 5];\nfor k = 0:2\n    disp(v(k))\nend", "What happens first?", ["Displays 3","Displays 5","Displays 0","Index error on line 3"], 3, "The first k is 0. MATLAB requires valid positive integer or logical indices, so no value displays before the error."],
+[".^ / .* / ./", "A dot makes these operations element-wise. Without the dot, MATLAB uses the corresponding matrix operation.", "x = [2; 3];\nV = [x.^0 x.^1 x.^2];", "The rows of V are [1 2 4] and [1 3 9]. Each power is applied to each element separately.", bug, "function y = powers(x)\n    y = x^2;\nend", "What happens for x = [2; 3]?", ["Returns [4; 9]","Returns 13","Errors because x is non-square","Returns [2; 3]"], 2, "x^2 is matrix power. A 2-by-1 vector is not square. x.^2 returns the element-wise squares."],
+["zeros", "zeros(m,n) creates an m-row, n-column matrix filled with zeros. It is often used before filling a matrix in a loop.", "A = zeros(2,3);\nA(2,3) = 5;", "Only the bottom-right entry changes.", meaning, "P = zeros(3,2);\nP(:,2) = [4; 5; 6];", "What did the second line set?", ["Row 2","Column 2","The entire matrix","One scalar"], 1, "The colon selects all rows. The second index selects column 2."],
+["floor / sqrt / abs", "floor rounds down, sqrt takes the square root, and abs gives the absolute value of a real number.", "u = floor(3.9);\ne = abs(u - sqrt(16));", "u is 3 and e is 1. abs is useful when a stopping test depends on the magnitude of a difference.", output, "x = -2.1;\ndisp([floor(x), abs(x)])", "What is the displayed pair?", ["[-2, 2.1]","[-3, 2.1]","[-3, -2.1]","[-2, -2.1]"], 1, "The greatest integer at or below -2.1 is -3. Its absolute value is 2.1."],
+["isprime / gcd / lcm", "isprime tests primality. gcd finds the greatest common divisor. lcm finds the least common multiple.", "disp([isprime(7), gcd(8,12), lcm(8,12)])", "The results are 1, 4 and 24.", output, "a = lcm(6,8);\nb = gcd(a,9);\ndisp([a b])", "What values display?", ["[48 9]","[2 3]","[24 3]","[24 9]"], 2, "24 is the smallest multiple shared by 6 and 8. The largest common divisor of 24 and 9 is 3."]
+]],
+["Text & data · A07", [
+["string / char", "Double quotes create a string scalar. Single quotes create a character vector. Indexing operates on array elements.", "s = \"ABC\";\nc = 'ABC';\ndisp([numel(s), numel(c)])", "s contains one string element. c contains three character elements.", bug, "s = \"UAV\";\nz = s(2);\ndisp(z)", "What happens?", ["Displays A","Displays UAV","Index error on line 2","Displays an empty string"], 2, "s has one string element. Use extractBetween(s,2,2) to get the second character as text."],
+["strlength", "strlength counts characters in each string element. numel counts the elements themselves.", "s = [\"ENG\" \"AB\"];\ndisp(strlength(s))", "The result is [3 2]. This helps validate component IDs and serials.", output, "s = [\"AB-04\", \"X\", \"\"];\ndisp(strlength(s))", "What displays?", ["[5 1 0]","[3 1 0]","3","[5 1 1]"], 0, "The dash is a character. The empty string has zero characters."],
+["split", "split breaks a string at each delimiter. With a scalar string, the pieces are returned as a column string array.", "p = split(\"ALT|120|m\", \"|\");\ndisp(p(2))", "The second element is the string \"120\". Convert it before arithmetic.", meaning, "p = split(\"WP7,NORTH,VALID\", \",\");", "What are the size and second element of p?", ["1-by-3, NORTH","3-by-1, NORTH","3-by-1, WP7","1-by-1, VALID"], 1, "A scalar string split into three tokens here produces a 3-by-1 string array."],
+["extractBetween", "extractBetween with numeric positions uses both endpoints. MATLAB counts characters from 1.", "id = \"AP-075-K\";\ns = extractBetween(id,4,6);", "Characters 4 through 6 produce \"075\". Text retains the leading zero.", output, "spec = \"AL-6061-T6\";\ndisp(extractBetween(spec,4,7))", "What text displays?", ["AL-6","606","6061","T6"], 2, "A is position 1, L is 2, and the dash is 3. Positions 4–7 contain 6061."],
+["extractBefore / extractAfter", "With a delimiter, these extract the text on either side of the first match, excluding the delimiter.", "s = \"ENG-42-A\";\na = extractBefore(s,\"-\");\nb = extractAfter(s,\"-\");", "a is \"ENG\" and b is \"42-A\".", output, "s = \"WP12:ACTIVE\";\ndisp(extractAfter(s,\":\"))", "What text displays?", ["WP12","ACTIVE",":ACTIVE","2:ACTIVE"], 1, "extractAfter starts immediately after the colon."],
+["str2double / isnan", "str2double turns numeric text into numbers. For invalid numeric text it produces NaN. Test with isnan.", "n = str2double([\"07\", \"BAD\"]);\ndisp(isnan(n))", "n is [7 NaN]. isnan reports [0 1].", bug, "x = str2double(\"UAV\");\ndisp(x + 2)", "What happens?", ["Conversion throws a runtime error","Displays 2","Displays NaN","Displays UAV2"], 2, "The conversion of ordinary nonnumeric text yields NaN and NaN + 2 remains NaN."],
+["strcmp / strcmpi", "strcmp compares whole text with case sensitivity. strcmpi compares without case sensitivity.", "disp([strcmp('OK','ok'), strcmpi('OK','ok')])", "The result is [0 1] because only strcmpi ignores case.", output, "mode = 'LAND';\ndisp(strcmpi(mode,'land'))", "What logical value displays?", ["0","1","4","An error"], 1, "Both words are the same after ignoring case."],
+["contains / startsWith / endsWith", "contains tests for a pattern anywhere. startsWith and endsWith test the beginning or end.", "id = \"UAV-17A\";\ndisp([startsWith(id,\"UAV\"), endsWith(id,\"A\")])", "Both tests return true.", meaning, "s = [\"AX2\", \"BXA\", \"XB3\"];\nm = contains(s,\"X\");", "Which logical vector is m?", ["[0 0 1]","[1 1 1]","[1 0 0]","[0 1 0]"], 1, "Each element contains X, regardless of where it occurs."],
+["upper / lower / strtrim", "upper and lower change case. strtrim removes leading and trailing whitespace.", "s = upper(strtrim(\"  wp03  \"));", "s is \"WP03\". This is helpful before comparing or parsing a field.", output, "s = strtrim(lower(\"  AB C  \"));\ndisp(s)", "What text displays?", ["abc","ab c","AB C","  ab c  "], 1, "lower changes letters to lowercase. strtrim leaves the internal space in place."],
+["isstrprop", "isstrprop can test character properties. With a character vector and 'digit', it returns one logical value per character.", "d = isstrprop('A2-7','digit');\ndisp(d)", "Only positions 2 and 4 are digits, so the logical vector is [0 1 0 1].", output, "s = 'E-45A';\ndisp(s(isstrprop(s,'digit')))", "What text displays?", ["E-A","45","4 5","9"], 1, "The mask keeps the two digit characters. The result is the character vector '45'."],
+["Logical indexing", "A logical mask keeps the array elements wherever its value is true.", "w = [\"A1\", \"B4\", \"A9\"];\nkeep = startsWith(w,\"A\");\ndisp(w(keep))", "Positions 1 and 3 survive, so the result contains A1 and A9.", meaning, "x = [5 2 9 1];\ny = x(x >= 5);", "What is y?", ["[1 3]","[9]","[5 9]","[0 1 0 1]"], 2, "The condition is true for 5 and 9. The indexing returns the values at those positions."]
+]],
+["Input/output · A08", [
+["disp", "disp displays a value without automatically printing its variable name. A semicolon on the call does not stop disp from printing.", "x = 8;\ndisp(x);", "The assignment is silent. The call explicitly displays 8.", output, "x = 3;\nx + 1;\ndisp(2*x);", "What appears in the Command Window?", ["3, 4 and 6","4 and 6","6 only","Nothing"], 2, "The first two statements suppress automatic display. The explicit disp call displays 6."],
+["sprintf", "sprintf returns formatted text. %.2f gives two decimal places, %d formats an integer, and %02d zero-pads to a minimum width of two.", "s = sprintf('%02d:%02d', 3, 7);", "s contains '03:07'. Assignment with a semicolon leaves the Command Window silent.", output, "s = sprintf('T=%05.1f', 4.27);\ndisp(s)", "Which text displays?", ["T=004.2","T=004.25","T=004.3","T=04.25"], 2, "The field is five characters wide, including the decimal point. 4.27 rounds to 4.3; zero padding gives 004.3."],
+["fprintf", "fprintf prints formatted text. Without a file ID it writes to the Command Window, and a file ID as the first argument targets that file.", "fprintf('%02d/%02d\\n', 4, 8);", "The command writes 04/08 followed by a newline. The semicolon suppresses the count MATLAB could return.", output, "fprintf('%.2f%%\\n', 7.1251);", "What line of text displays?", ["7.13%","7.1251%%","7.13%%","07.13"], 0, "%.2f rounds to two decimals. %% prints a literal percent sign. The newline ends the line."],
+["fopen", "fopen opens a file and returns an identifier. It returns -1 if the open fails. Mode 'w' creates or truncates a text file for writing.", "fid = fopen('log.txt','w');\nif fid == -1\n    error('Could not open the file')\nend", "Check the returned identifier before using it with file I/O commands.", meaning, "fid = fopen('missing.txt','r');", "What should fid be if the file does not exist?", ["0","1","-1","NaN"], 2, "Read mode needs an existing accessible file. A failed fopen returns -1."],
+["fclose", "fclose closes an open file identifier. Put it after any reads and writes on that identifier.", "fid = fopen('log.txt','w');\nfprintf(fid,'READY\\n');\nfclose(fid);", "The write goes to the file, and the handle is then closed. Assume fopen succeeds.", bug, "fid = fopen('log.txt','w');\nfclose(fid);\nfprintf(fid,'READY\\n');", "Assume fopen succeeds. Which line first errors?", ["Line 1","Line 2","Line 3","None"], 2, "Line 2 closes the handle. Line 3 tries to use the closed identifier."],
+["fgetl / feof", "fgetl reads one line without its newline and returns -1 when it cannot read more at end-of-file. feof tests the end-of-file indicator.", "line = fgetl(fid);\nwhile ischar(line)\n    disp(line)\n    line = fgetl(fid);\nend", "With an open text file, this loop displays each line and stops when fgetl returns -1.", meaning, "line = fgetl(fid);\nok = ischar(line);", "If the read hits EOF and returns -1, what is ok?", ["True","False","-1","A runtime error"], 1, "The sentinel -1 is numeric, so ischar returns false."],
+["readmatrix", "readmatrix imports data into a numeric matrix. Use size(A,1) and size(A,2) to inspect its dimensions.", "A = readmatrix('coords.csv');\nx = A(:,1);", "After the import, x is the first column across all rows.", meaning, "A = readmatrix('flights.csv');\nlast = A(end,:);", "What does last select?", ["Last column","Last element only","Last row","Entire matrix"], 2, "end in the first index is the last row. The colon in the second index selects every column."],
+["writematrix", "writematrix writes an array to a file. With a .csv extension it writes delimited rows of matrix data.", "t = [0; 1; 2];\nh = [0; 5; 8];\nwritematrix([t h],'flight.csv');", "With a successful write, the file has three rows with two values each.", meaning, "x = [1 2 3];\ny = [4 5 6];\nwritematrix([x; y],'out.csv');", "How many rows and columns are written?", ["3 rows, 2 columns","2 rows, 3 columns","1 row, 6 columns","6 rows, 1 column"], 1, "The semicolon inside brackets stacks the two row vectors vertically."],
+["sort / sortrows", "sort orders vector elements. sortrows reorders whole rows based on a chosen column so related values stay together.", "A = [12 74; 24 61; 13 85];\nB = sortrows(A,2);", "The scores 61, 74, 85 determine the order. The corresponding IDs move with them.", output, "A = [12 74; 24 61; 13 85];\nB = sortrows(A,2);\ndisp(B(1,1))", "Which ID displays?", ["12","24","13","61"], 1, "The first sorted row is [24 61]. Its first column is 24."]
+]],
+["Earlier review · A06", [
+["linspace", "linspace(a,b,n) generates n evenly spaced samples, including a and b when n is at least 2.", "x = linspace(2,8,4);", "There are four samples and three intervals. x is [2 4 6 8].", meaning, "v = linspace(1,5,50);", "What is numel(v)?", ["4","49","50","51"], 2, "The last argument specifies the number of points, including the two endpoints."],
+["plot / bar", "plot(x,y) draws points and connects them with lines by default. bar(x,y) shows the y values as bars at the x positions.", "x = [1 2 3];\ny = [8 5 9];\nbar(x,y);", "This draws three bars, with heights 8, 5, and 9.", bug, "x = [1 2 3];\ny = [4 5];\nplot(x,y);", "Assume x and y are the two vectors shown. What happens?", ["Plots two points","Plots three points","Dimension error on line 3","Plots a bar chart"], 2, "The x and y vectors define pairs and must have the same length."],
+["cos / cosd / exp", "cos takes radians. cosd takes degrees. exp(x) computes Euler's number raised to x for each entry.", "disp([cosd(60), exp(0)])", "The expected values are 0.5 and 1.", output, "disp([cosd(180), exp(0)])", "What values display?", ["[-1 0]","[0 1]","[-1 1]","[1 1]"], 2, "180 degrees gives cosine -1. The exponential of 0 is 1."],
+["syms / diff / int", "syms declares symbolic variables. diff differentiates a symbolic expression and int integrates it.", "syms x\ny = diff(x^3,x);", "The symbolic result is 3*x^2.", output, "syms x\ny = int(2*x,x,0,3);\ndisp(y)", "What value displays?", ["6","9","3","18"], 1, "An antiderivative is x^2. Evaluate it at 3 and 0 and subtract."],
+["subs / solve / double", "subs substitutes into an expression, solve finds symbolic solutions, and double converts a fully numeric symbolic result to a MATLAB double.", "syms x\nr = solve(x+2 == 5,x);\nn = double(r);", "The solution is the symbolic number 3, and double(r) converts it to a numeric scalar.", bug, "syms x\ny = double(x + 1);", "What happens on line 2?", ["y is 1","y stays symbolic","An error because x has no numeric value","y is NaN"], 2, "x is still symbolic and unknown. Substitute a numeric value before converting to double."]
+]]
+];
+groups[0][1].push(
+["fliplr", "fliplr reverses the column order. For a row of characters, that reverses the text.", "s = '1221';\nok = strcmp(s,fliplr(s));", "1221 reads the same in both directions, so ok is true. This is one way to check a numeric palindrome after converting it to text.", meaning, "c = '2402';\nr = fliplr(c);\ndisp(r)", "What text displays?", ["2402","2042","0242","204"], 1, "The characters are read in reverse order: 2, 0, 4, 2."],
+["factor", "For a positive integer greater than 1, factor lists its prime factors, including repeated ones.", "f = factor(60);\ndisp(f)", "60 = 2 × 2 × 3 × 5. The largest prime factor is 5.", output, "f = factor(84);\ndisp(f(end))", "What displays?", ["2","3","7","42"], 2, "84 = 2 × 2 × 3 × 7. The prime factors are returned in ascending order."],
+["Fibonacci updates", "Save the next term before overwriting either of the two current terms. The order of assignments changes the result.", "a = 1; b = 2;\nnext = a + b;\na = b;\nb = next;", "The update moves the pair from (1,2) to (2,3).", output, "a = 1; b = 2;\nfor k = 1:3\n    next = a + b;\n    a = b;\n    b = next;\nend\ndisp([a b])", "What pair displays?", ["[2 3]","[3 5]","[5 8]","[8 13]"], 2, "After each pass, the pair is (2,3), (3,5), then (5,8)."]
+);
+groups[1][1].push(
+["num2str", "num2str converts numbers to character text. Use it before reversing digits as characters.", "c = num2str(120);\ndisp(c(end))", "The last character is '0'. Numeric inputs do not preserve leading zeros.", output, "s = num2str(805);\ndisp(s(2))", "What displays?", ["8","0","5","An index error"], 1, "s is the three-character vector '805', with '0' in position 2."]
+);
+groups[2][1].push(
+["input", "input(prompt) evaluates what the user types. input(prompt,'s') takes the typed line as a character vector.", "a = input('Altitude: ');\nb = input('Call sign: ','s');", "Typing 120 for a produces a numeric value. Typing NAV3 for b produces the characters 'NAV3'.", meaning, "s = input('Value: ','s');", "The user types 2+3 and presses Enter. What is stored?", ["The number 5","The character vector '5'","The character vector '2+3'","An error"], 2, "The 's' flag reads the raw typed text."]
+);
+const lessons = groups.flatMap(([group, rows]) => rows.map((row, i) => {
+    const [name, rule, example, walkthrough, type, code, prompt, options, answer, explanation] = row;
+    return {id: group + '/' + i, group, name, rule, example, walkthrough, type, code, prompt, options, answer, explanation};
+}));
+const mock = [
+[passes,"s = 0;\nfor k = 7:-2:2\n    s = s + k;\nend\ndisp(s)","How many passes and what displays?",["3 passes, 15","4 passes, 16","3 passes, 12","Zero passes"],0,"The sequence is 7, 5, 3. The next value would be 1. The sum is 15."],
+[bug,"function y = score(x)\n    y = 0;\n    for k = 1:numel(x)+1\n        y = y + x(k);\n    end\nend","For score([5 6]), when does the first error occur?",["Line 3 before entering the loop","Line 4 on pass 2","Line 4 on pass 3","No error, returns 11"],2,"The range is 1:3. Line 4 works at k = 1 and 2. Reading x(3) exceeds the vector length."],
+[output,"s = \"NAV-042-OK\";\nt = split(s,\"-\");\nn = str2double(t(2));\nfprintf('%04d\\n',n);","What line displays?",["42","042","0042","NAV-0042-OK"],2,"The second token is \"042\". The numeric conversion gives 42. The format adds two zeros to make four digits."],
+[passes,"x = 2;\nc = 0;\nwhile x <= 16\n    x = x * 2;\n    c = c + 1;\nend\ndisp([x c])","What pair displays?",["[16 3]","[16 4]","[32 3]","[32 4]"],3,"The test passes for 2, 4, 8, and 16. The last pass updates x to 32 and c to 4."],
+[meaning,"A = [11 80; 12 65; 13 91];\nB = sortrows(A,2);\nwritematrix(B,'scores.csv');","Assuming the write succeeds, what is the first CSV row?",["11,80","12,65","13,91","65,12"],1,"Column 2 controls the ascending sort. The row [12 65] moves first, preserving column order."],
+[output,"x = [2; 4; 5];\nV = zeros(3,3);\nfor j = 1:3\n    V(:,j) = x.^(j-1);\nend\ndisp(V(2,:))","What row displays?",["[1 4 16]","[4 16 64]","[1 2 4]","[16 4 1]"],0,"Column powers are 0, 1, 2. The second row uses x(2) = 4."],
+[bug,"n = str2double(\"bad\");\nif n == NaN\n    disp('invalid')\nelse\n    disp('accepted')\nend","What happens?",["Displays invalid","Displays accepted","Errors during conversion","Displays both messages"],1,"Equality against NaN returns false, even when n is NaN. Use isnan(n) to detect conversion failure."],
+[bug,"function cost = order(items)\n    p = items(2);\n    cost = p - 5;\nend","Given items = {'bolt', 20}, what happens?",["Returns 15","Errors on line 2","Errors on line 3","Returns the cell {15}"],2,"Parentheses return a cell container. Numeric subtraction on line 3 fails. Use items{2}."],
+[output,"fid = fopen('out.txt','w');\nfprintf(fid,'ALT:%d\\n',7);\nfclose(fid);","Assume opening and writing succeed. Where does ALT:7 appear?",["Command Window only","Both in the file and Command Window","Nowhere","In out.txt only"],3,"The first argument of fprintf is the open file ID. All return values are suppressed by semicolons."],
+[passes,"n = 0;\nfor k = 1:8\n    if mod(k,2) == 1\n        continue\n    end\n    n = n + 1;\n    if n == 2\n        break\n    end\nend\ndisp(n)", "How many times is the body entered, and what displays?",["2 passes, 2","4 passes, 2","4 passes, 4","8 passes, 4"],1,"k = 1 and 3 skip the addition. k = 2 increments n to 1. k = 4 increments it to 2 and breaks."],
+[output,"mode = \"HOLD\";\nw = [\"NAV\", \"HOLD\", \"NAV\"];\nok = strcmp(w,mode);\ndisp(sum(ok))","What displays?",["0","2","1","3"],2,"Only the second string equals HOLD. The logical sum counts the true entries."],
+[bug,"function s = report(x)\n    fprintf('Value: %d\\n',x);\nend","What happens when the caller runs result = report(7); ?",["Displays Value: 7, then errors","Returns the text Value: 7","Displays nothing and returns 7","Errors before fprintf runs"],0,"fprintf explicitly displays the text before the function ends. The requested output s was never assigned, so MATLAB then reports an output-not-assigned error."]
+].map(([type, code, prompt, options, answer, explanation]) => ({type, code, prompt, options, answer, explanation}));
+
+const byId = id => document.getElementById(id);
+const main = byId("main");
+const storageKey = "matlab-final-lab-v1";
+let saved = {};
+try { saved = JSON.parse(localStorage.getItem(storageKey)) || {}; } catch {}
+const completed = new Set(Array.isArray(saved.completed) ? saved.completed : []);
+let lessonIndex = Math.max(0, lessons.findIndex(lesson => lesson.id === saved.lesson));
+let mode = "learn";
+let exam = null;
+
+function persist() {
+    try {
+        localStorage.setItem(storageKey, JSON.stringify({lesson: lessons[lessonIndex].id, completed: [...completed]}));
+    } catch {}
+}
+function escapeHtml(value) {
+    return String(value).replace(/[&<>"']/g, char => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"})[char]);
+}
+function codeBlock(code, name) {
+    const lines = code.split("\n").map((line, i) => `<span class="line"><span class="num" aria-hidden="true">${i + 1}</span>${escapeHtml(line)}</span>`).join("");
+    return `<pre aria-label="${name}" tabindex="0"><code>${lines}</code></pre>`;
+}
+function updateSidebar() {
+    const count = lessons.filter(lesson => completed.has(lesson.id)).length;
+    byId("progress").max = lessons.length;
+    byId("progress").value = count;
+    byId("progress-text").textContent = `${count} of ${lessons.length} lessons solved`;
+    const wasOpen = new Set(Array.from(byId("groups").querySelectorAll("details[open]"), detail => detail.dataset.group));
+    byId("groups").innerHTML = groups.map(([name]) => {
+        const open = wasOpen.has(name) || lessons[lessonIndex].group === name;
+        const links = lessons.map((lesson, i) => lesson.group === name ?
+            `<button class="lesson-link" data-index="${i}" aria-current="${mode === "learn" && i === lessonIndex}">${escapeHtml(lesson.name)}${completed.has(lesson.id) ? '<span class="done" aria-label="solved">✓</span>' : ''}</button>` : "").join("");
+        return `<details data-group="${escapeHtml(name)}" ${open ? "open" : ""}><summary>${escapeHtml(name)}</summary>${links}</details>`;
+    }).join("");
+}
+function updateProgress() {
+    const count = lessons.filter(lesson => completed.has(lesson.id)).length;
+    byId("progress").value = count;
+    byId("progress-text").textContent = `${count} of ${lessons.length} lessons solved`;
+    const active = byId("groups").querySelector('[aria-current="true"]');
+    if (active && !active.querySelector(".done")) {
+        active.insertAdjacentHTML("beforeend", '<span class="done" aria-label="solved">✓</span>');
+    }
+}
+function questionForm(question, isMock) {
+    const options = question.options.map((option, index) =>
+        `<label class="option"><input required type="radio" name="choice" value="${index}"><span>${escapeHtml(option)}</span></label>`).join("");
+    return `<form id="question"><fieldset><legend>${escapeHtml(question.prompt)}</legend>${options}</fieldset><div class="actions"><button class="primary" type="submit">${isMock ? "Record answer" : "Check answer"}</button>${isMock ? "" : '<button type="button" class="secondary" id="explain">Show solution</button>'}</div></form><div id="feedback" class="feedback" role="status" hidden></div>`;
+}
+function showFeedback(question, result) {
+    const box = byId("feedback");
+    box.hidden = false;
+    box.className = "feedback " + (result === true ? "correct" : result === false ? "try" : "");
+    const prefix = result === true ? "Correct." : result === false ? "Try again." : "Answer";
+    box.textContent = result === false
+        ? prefix + " Trace the code line by line. Use Show solution when you’re ready."
+        : `${prefix} ${question.options[question.answer]}\n${question.explanation}`;
+}
+function renderLearn() {
+    const lesson = lessons[lessonIndex];
+    main.innerHTML = `<section class="card"><div class="label">${escapeHtml(lesson.group)}</div><h2>${escapeHtml(lesson.name)}</h2><p>${escapeHtml(lesson.rule)}</p>${codeBlock(lesson.example, "Worked example")}<p class="hint"><strong>Trace</strong> ${escapeHtml(lesson.walkthrough)}</p></section>
+        <section class="card"><div class="label">Practice</div><h3>${escapeHtml(lesson.type)}</h3>${codeBlock(lesson.code, "Practice code")}${questionForm(lesson, false)}</section>
+        <div class="footnav"><button id="previous" class="secondary" ${lessonIndex === 0 ? "disabled" : ""}>Previous lesson</button><button id="next" class="primary">${lessonIndex === lessons.length - 1 ? "Open mock exam" : "Next lesson"}</button></div>`;
+    let revealed = false;
+    byId("question").addEventListener("submit", event => {
+        event.preventDefault();
+        const choice = Number(new FormData(event.currentTarget).get("choice"));
+        const correct = choice === lesson.answer;
+        if (correct && !revealed) {
+            completed.add(lesson.id);
+            persist();
+            updateProgress();
+        }
+        showFeedback(lesson, correct);
+    });
+    byId("explain").onclick = () => {
+        revealed = true;
+        showFeedback(lesson, null);
+    };
+    byId("previous").onclick = () => selectLesson(lessonIndex - 1);
+    byId("next").onclick = () => lessonIndex < lessons.length - 1 ? selectLesson(lessonIndex + 1) : selectMode("mock");
+}
+function focusMain() {
+    main.focus({preventScroll:true});
+    main.scrollIntoView({block:"start"});
+}
+function renderMock() {
+    if (!exam) {
+        main.innerHTML = `<section class="card"><div class="label">Exam mode</div><h2>Mixed mock exam</h2><p>${mock.length} questions covering loop counts, printed output, file I/O, and the first line that errors. See your score and worked solutions at the end.</p><button class="primary" id="start-exam">Start mock exam</button></section>`;
+        byId("start-exam").onclick = () => { exam = []; renderMock(); focusMain(); };
+        return;
+    }
+    const index = exam.length;
+    if (index === mock.length) {
+        const score = exam.reduce((total, choice, i) => total + Number(choice === mock[i].answer), 0);
+        main.innerHTML = `<section class="card"><div class="label">Exam results</div><h2>${score} / ${mock.length} correct</h2><p>Open each question to check the code and trace.</p>${mock.map((question, i) => {
+            const correct = exam[i] === question.answer;
+            return `<details class="review-item" ${correct ? "" : "open"}><summary>Question ${i + 1} · ${correct ? "Correct" : "Review"} · ${escapeHtml(question.type)}</summary>${codeBlock(question.code, "Exam code")}<p>${escapeHtml(question.prompt)}</p><p>Your answer: ${escapeHtml(question.options[exam[i]])}</p><div class="feedback">Correct answer: ${escapeHtml(question.options[question.answer])}\n${escapeHtml(question.explanation)}</div></details>`;
+        }).join("")}<div class="actions"><button class="primary" id="restart">Retake mock exam</button><button class="secondary" id="back-learn">Back to lessons</button></div></section>`;
+        byId("restart").onclick = () => { exam = []; renderMock(); focusMain(); };
+        byId("back-learn").onclick = () => selectMode("learn");
+        return;
+    }
+    const question = mock[index];
+    main.innerHTML = `<section class="card"><div class="label">Mock exam · ${index + 1} of ${mock.length}</div><h2>${escapeHtml(question.type)}</h2>${codeBlock(question.code, "Exam code")}${questionForm(question, true)}</section>`;
+    byId("question").addEventListener("submit", event => {
+        event.preventDefault();
+        exam.push(Number(new FormData(event.currentTarget).get("choice")));
+        renderMock();
+        focusMain();
+    });
+}
+function render() {
+    byId("learn").setAttribute("aria-pressed", String(mode === "learn"));
+    byId("mock").setAttribute("aria-pressed", String(mode === "mock"));
+    updateSidebar();
+    if (mode === "learn") renderLearn();
+    else renderMock();
+}
+function selectMode(nextMode) {
+    if (nextMode !== mode) {
+        mode = nextMode;
+        render();
+        focusMain();
+    }
+}
+function selectLesson(index) {
+    if (index < 0 || index >= lessons.length) return;
+    lessonIndex = index;
+    mode = "learn";
+    persist();
+    render();
+    focusMain();
+}
+
+byId("learn").onclick = () => selectMode("learn");
+byId("mock").onclick = () => selectMode("mock");
+byId("groups").addEventListener("click", event => {
+    const target = event.target.closest("[data-index]");
+    if (!target) return;
+    byId("course-menu").setAttribute("aria-expanded", "false");
+    document.querySelector(".side").classList.add("collapsed");
+    selectLesson(Number(target.dataset.index));
+});
+byId("course-menu").onclick = event => {
+    const collapsed = document.querySelector(".side").classList.toggle("collapsed");
+    event.currentTarget.setAttribute("aria-expanded", String(!collapsed));
+};
+render();
+</script>
+</body>
+</html>
